@@ -65,6 +65,9 @@ def upload_file():
     if file.filename == '':
         return "No selected file", 400
 
+    if not file.filename.lower().endswith('.csv'):
+        return jsonify({"error": "Only .csv files are accepted"}), 400
+
     try:
         id = str(uuid.uuid4())
         filepath = get_file_path(id)
