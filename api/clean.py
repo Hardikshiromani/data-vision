@@ -71,6 +71,6 @@ def data_clean(df, llm, file_path):
                     "csv": csv_string,
                 })
             else:
-                return jsonify({"error": "Cleaning function not found in generated code."})
+                return jsonify({"error": "Cleaning function not found in generated code."}), 502
         except Exception as e:
-            return jsonify({"error": "Error running generated cleaning code: " + str(e)})
+            return jsonify({"error": "Error running generated cleaning code: " + str(e)}), 500
